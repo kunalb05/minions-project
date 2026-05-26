@@ -1,0 +1,9 @@
+Project: 3D 
+Created by Minions Enterprises Solutions Lati System 
+Created on: 24-05-2026 at 12:00:12.33 
+ 
+Project Structure: 
+- api/ - Backend API files 
+- scripts/ - JavaScript files 
+- styles/ - CSS files 
+- data/ - JSON data files and media 

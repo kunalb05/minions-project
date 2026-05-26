@@ -1,0 +1,76 @@
+/* GLOBAL */
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    font-family:'Segoe UI',sans-serif;
+    overflow:hidden;
+}
+
+/* SIDEBAR */
+
+.sidebar{
+    transition:0.3s ease;
+}
+
+.sidebar-overlay{
+    position:fixed;
+    inset:0;
+    background:rgba(0,0,0,0.5);
+    opacity:0;
+    visibility:hidden;
+    transition:0.3s ease;
+    z-index:20;
+}
+
+.sidebar-overlay.active{
+    opacity:1;
+    visibility:visible;
+}
+
+/* MOBILE */
+
+@media(max-width:768px){
+
+    .sidebar{
+        position:fixed;
+        top:0;
+        left:-100%;
+        height:100%;
+        z-index:30;
+    }
+
+    .sidebar.active{
+        left:0;
+    }
+}
+
+/* TEMPLATE CARD */
+
+.template-card{
+    transition:0.3s ease;
+}
+
+.template-card.active{
+    border-color:#3b82f6;
+    background:#1e293b;
+}
+
+/* SCROLLBAR */
+
+::-webkit-scrollbar{
+    width:8px;
+}
+
+::-webkit-scrollbar-thumb{
+    background:#334155;
+    border-radius:10px;
+}
+
+::-webkit-scrollbar-track{
+    background:#0f172a;
+}

@@ -1,0 +1,5 @@
+Version: 1.0.0 
+System: Lati System 
+Enterprise: Minions Enterprises Solutions 
+Release Date: 24-05-2026 
+Build Time: 12:00:12.35 

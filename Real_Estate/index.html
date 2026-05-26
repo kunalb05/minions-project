@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+  <meta charset="UTF-8" />
+
+  <meta name="viewport"
+    content="width=device-width, initial-scale=1.0" />
+
+  <title>3D Template Browser</title>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <link rel="stylesheet" href="style.css">
+
+</head>
+
+<body class="bg-gradient-to-br from-slate-900 to-black">
+
+  <!-- MOBILE HEADER -->
+  <div
+    class="md:hidden fixed top-0 left-0 right-0 z-30 bg-slate-900 border-b border-slate-700 shadow-lg">
+
+    <div class="flex items-center justify-between p-4">
+
+      <h1 class="text-lg font-bold text-white">
+        3D Templates
+      </h1>
+
+      <button id="mobileMenuBtn"
+        class="p-2 hover:bg-slate-700 rounded-lg transition-colors">
+
+        <svg class="w-6 h-6 text-white"
+          fill="none"
+          stroke="currentColor"
+          viewBox="0 0 24 24">
+
+          <path
+            stroke-linecap="round"
+            stroke-linejoin="round"
+            stroke-width="2"
+            d="M4 6h16M4 12h16M4 18h16">
+          </path>
+
+        </svg>
+
+      </button>
+
+    </div>
+
+  </div>
+
+  <!-- SIDEBAR OVERLAY -->
+  <div id="sidebarOverlay"
+    class="sidebar-overlay"></div>
+
+  <!-- MAIN CONTAINER -->
+  <div class="flex min-h-screen pt-16 md:pt-0">
+
+    <!-- SIDEBAR -->
+    <aside
+      class="sidebar w-full md:w-80 bg-gradient-to-b from-slate-950 via-slate-900 to-black text-white shadow-2xl overflow-y-auto">
+
+      <div class="p-6">
+
+        <!-- SIDEBAR HEADER -->
+        <div class="flex items-center justify-between mb-8">
+
+          <div>
+
+            <h2 class="text-2xl font-bold flex items-center gap-2">
+
+              🚀 Categories
+
+            </h2>
+
+            <p class="text-slate-400 text-sm mt-1">
+
+              Explore 3D Templates
+
+            </p>
+
+          </div>
+
+          <button id="closeSidebarBtn"
+            class="md:hidden p-2 hover:bg-slate-700 rounded-lg">
+
+            ✕
+
+          </button>
+
+        </div>
+
+        <!-- CATEGORY BUTTONS -->
+        <div class="space-y-3 mb-8">
+
+          <!-- HEADPHONE -->
+          <button
+            class="category-btn w-full px-4 py-3 text-left rounded-lg font-medium bg-slate-800 hover:bg-slate-700 transition"
+            onclick="loadCategory(this, 'headphones')">
+
+            🎧 <span class="ml-2">Headphones</span>
+
+          </button>
+
+          <!-- REAL ESTATE -->
+          <button
+            class="category-btn w-full px-4 py-3 text-left rounded-lg font-medium bg-slate-800 hover:bg-slate-700 transition"
+            onclick="loadCategory(this, 'real_estate')">
+
+            🏠 <span class="ml-2">Real Estate</span>
+
+          </button>
+
+        </div>
+
+        <!-- TEMPLATE LIST -->
+        <div class="mt-8">
+
+          <h3
+            class="text-sm font-bold text-slate-400 uppercase tracking-wider mb-4 px-2">
+
+            Available Templates
+
+          </h3>
+
+          <div id="templateList"
+            class="space-y-3"></div>
+
+        </div>
+
+        <!-- INFO BOX -->
+        <div
+          class="mt-8 p-4 bg-slate-800 rounded-xl border border-slate-700">
+
+          <p
+            class="text-xs text-slate-300 leading-relaxed">
+
+            Browse immersive 3D templates with animations,
+            interactive layouts, and premium UI experiences.
+
+          </p>
+
+        </div>
+
+      </div>
+
+    </aside>
+
+    <!-- PREVIEW AREA -->
+    <div
+      class="flex-1 flex flex-col bg-black overflow-hidden">
+
+      <!-- TOP TOOLBAR -->
+      <div
+        class="bg-slate-900 border-b border-slate-800 shadow-lg">
+
+        <div
+          class="flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4 p-4 md:p-6">
+
+          <div class="flex-1">
+
+            <h3 id="previewTitle"
+              class="text-2xl font-bold text-white">
+
+              Welcome to 3D Template Browser
+
+            </h3>
+
+            <p
+              class="text-sm text-slate-400 mt-1">
+
+              Select a category and template
+
+            </p>
+
+          </div>
+
+          <!-- ACTION BUTTONS -->
+          <div class="flex gap-3">
+
+            <button onclick="openFullscreen()"
+              class="px-5 py-2.5 bg-blue-600 hover:bg-blue-700 text-white rounded-lg font-medium transition">
+
+              Fullscreen
+
+            </button>
+
+            <button onclick="openNewTab()"
+              class="px-5 py-2.5 bg-slate-700 hover:bg-slate-600 text-white rounded-lg font-medium transition">
+
+              Open
+
+            </button>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- IFRAME -->
+      <div
+        class="flex-1 overflow-hidden relative bg-black">
+
+        <iframe id="previewFrame"
+          class="w-full h-full border-none"
+          title="Template Preview"></iframe>
+
+        <!-- EMPTY STATE -->
+        <div id="emptyState"
+          class="absolute inset-0 flex items-center justify-center bg-black">
+
+          <div class="text-center px-6">
+
+            <div
+              class="w-20 h-20 bg-slate-800 rounded-full flex items-center justify-center mx-auto mb-5 text-4xl">
+
+              🚀
+
+            </div>
+
+            <h2
+              class="text-3xl font-bold text-white mb-3">
+
+              No Template Selected
+
+            </h2>
+
+            <p class="text-slate-400">
+
+              Choose a category from the sidebar
+
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </div>
+
+  </div>
+
+  <script src="scripts/main.js"></script>
+
+</body>
+
+</html>
